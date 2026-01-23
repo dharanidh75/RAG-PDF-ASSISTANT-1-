@@ -39,9 +39,11 @@ A **Retrieval-Augmented Generation (RAG)** system for PDFs with a **web interfac
 
 ---
 
+<pre> ```plaintext rag-pdf-assistant/ ├─ main.py # FastAPI backend entrypoint ├─ rag.py # Core RAG logic (ingest + answer) ├─ config.py # Environment/configuration ├─ uploads/ # Uploaded PDFs (auto-created) ├─ chroma_db/ # Chroma vector database files ├─ frontend/ # React frontend │ ├─ index.html │ ├─ package.json │ ├─ vite.config.js │ └─ src/ │ ├─ api/rag.js # API helper functions │ ├─ App.jsx # Main app shell │ ├─ main.jsx # React entrypoint │ └─ components/Chat.jsx # Chat component └─ data/ # Optional PDF storage ``` </pre>
+
 ## Folder Structure
 
-rag-pdf-assistant/
+<pre>rag-pdf-assistant/
 ├─ main.py # FastAPI backend entrypoint
 ├─ rag.py # Core RAG logic (ingest + answer)
 ├─ config.py # Environment/configuration
@@ -56,7 +58,7 @@ rag-pdf-assistant/
 │ ├─ App.jsx # Main app shell
 │ ├─ main.jsx # React entrypoint
 │ └─ components/Chat.jsx # Chat component
-└─ data/ # Optional PDF storage
+└─ data/ # Optional PDF storage <pre>
 
 ---
 
