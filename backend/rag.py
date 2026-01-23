@@ -13,8 +13,9 @@ from langchain.schema.runnable import RunnablePassthrough
 from langchain.schema.output_parser import StrOutputParser
 
 
-PDF_PATH = "/home/jd/rag/dsa.pdf"
 DB_DIR = "./chroma_db"
+
+rag_chain = None  # global chain
 
 
 def load_and_chunk_pdf(path):
@@ -25,7 +26,6 @@ def load_and_chunk_pdf(path):
         chunk_size=1000,
         chunk_overlap=200
     )
-
     return splitter.split_documents(docs)
 
 
@@ -34,13 +34,14 @@ def get_vector_db(chunks):
         model_name="all-MiniLM-L6-v2"
     )
 
-
     if not os.path.exists(DB_DIR):
-        return Chroma.from_documents(
+        vectordb = Chroma.from_documents(
             documents=chunks,
             embedding=embeddings,
             persist_directory=DB_DIR
         )
+        vectordb.persist()
+        return vectordb
 
     return Chroma(
         persist_directory=DB_DIR,
@@ -79,26 +80,18 @@ Answer:
     )
 
 
-def main():
-    print("Loading PDF...")
-    chunks = load_and_chunk_pdf(PDF_PATH)
+def ingest_pdf(pdf_path: str):
+    """Call this once when a PDF is uploaded"""
+    global rag_chain
 
-    print("Setting up vector DB...")
+    chunks = load_and_chunk_pdf(pdf_path)
     vectordb = get_vector_db(chunks)
-
-    print("Building RAG chain...")
-    rag = build_chain(vectordb)
-
-    print("\nReady. Ask something (type 'exit' to quit)\n")
-
-    while True:
-        q = input("You: ")
-        if q.lower() == "exit":
-            break
-
-        ans = rag.invoke(q)
-        print("\n", ans, "\n")
+    rag_chain = build_chain(vectordb)
 
 
-if __name__ == "__main__":
-    main()
+def answer_question(question: str) -> str:
+    """Called by FastAPI /ask endpoint"""
+    if rag_chain is None:
+        return "Please upload a PDF first."
+
+    return rag_chain.invoke(question)
