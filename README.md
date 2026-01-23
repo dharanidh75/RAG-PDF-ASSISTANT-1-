@@ -1,5 +1,5 @@
 
-RAG PDF Assistant
+###RAG PDF Assistant
 
 A **Retrieval-Augmented Generation (RAG)** system for PDFs with a **web interface**. Users can upload PDFs and ask questions, powered by **LangChain, Chroma Vector DB, and Groq LLM**, with a React frontend for interactive chatting.
 
